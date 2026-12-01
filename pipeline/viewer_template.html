@@ -427,7 +427,7 @@ function selectArticle(aid){
   const a=A.get(aid); if(!a) return;
   document.querySelectorAll('.prow').forEach(r=>r.classList.remove('sel'));
   let h=`<h2>${esc(a.hl)}</h2><div class="dates">${ISSUE_LABEL(a.issue)}, p.${a.pg}${a.ty?' · '+esc(a.ty):''}${a.au?' · '+esc(a.au):''}</div>${topicChips(a)}`;
-  if(a.sum) h+=`<div class="card"><q>${linkify(esc(a.sum))}</q><div class="src">${ISSUE_LABEL(a.issue)}, p.${a.pg}${srcLinks(a.issue,a.pg)}</div></div>`;
+  if(a.sum) h+=`<div class="card"><q style="white-space:pre-line">${linkify(esc(a.sum))}</q><div class="src">${ISSUE_LABEL(a.issue)}, p.${a.pg}${srcLinks(a.issue,a.pg)}</div></div>`;
   const seen=new Set(), ppl=(a.ppl||[]).filter(([q])=>P.get(q)&&!seen.has(q)&&seen.add(q));
   if(ppl.length) h+=`<h3>People named (${ppl.length})</h3>`+ppl.map(([q,role])=>{ const op=P.get(q);
     return `<div class="card"><span class="pl" data-p="${q}">${esc(op.name)}</span> <span class="role">— ${esc(role||'')}</span>${op.src==='winch'?' <span class="badge b-w">Winch</span>':''}</div>`; }).join('');
